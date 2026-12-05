@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Sample Linux launcher script for Cramos.
+# Copy to `scripts/start.sh` (or your deployment `bin/` folder) and customize as needed.
+# Secrets and local configuration are loaded from `.env` and/or `etc/cramos.ini`.
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_ROOT="${CRAMOS_FOLDER:-$(cd "$SCRIPT_DIR/.." && pwd)}"
+BIN_PATH="${CRAMOS_BINARY:-$APP_ROOT/bin/release/Cramos}"
+CONFIG_PATH="${CRAMOS_CONFIG:-$APP_ROOT/etc/cramos.ini}"
+ENV_FILE="${CRAMOS_ENV_FILE:-$APP_ROOT/.env}"
+
+if [[ -f "$ENV_FILE" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
+  set +a
+fi
+
+exec "$BIN_PATH" \
+  --env="${CRAMOS_ENV:-TEST}" \
+  --folder="$APP_ROOT" \
+  --binary="$BIN_PATH" \
+  --config="$CONFIG_PATH" \
+  --mode="${CRAMOS_MODE:-console}" \
+  "$@"

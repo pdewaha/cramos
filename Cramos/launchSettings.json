@@ -1,0 +1,40 @@
+{
+  "profiles": {
+    "CONSOLE": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=console --env=test --assets=* --noui=true",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    "IMPORTER": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=IMPORTER --env=test --import --start=-60 --assets=I*",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    "RELAY": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=relay --env=test --assets=ICP*",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    "RUNNER": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=RUNNER --env=test --runid=43274 --verbose=true --db=127.0.0.1",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+
+    "PLANNER": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=planner --env=test --label=plani",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

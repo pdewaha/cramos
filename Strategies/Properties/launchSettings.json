@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Cramos.Strategies": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

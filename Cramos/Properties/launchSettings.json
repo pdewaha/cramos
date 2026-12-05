@@ -1,0 +1,24 @@
+{
+  "profiles": {
+    "CONSOLE": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=console --env=test --label=vsconso",
+      "nativeDebugging": true
+    },
+    "PLANNER": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=planner --env=test --label=plani",
+      "nativeDebugging": true
+    },
+    "RUNNER": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=runner --env=test --label=plani",
+      "nativeDebugging": true
+    },
+    "NOUI": {
+      "commandName": "Project",
+      "commandLineArgs": "--mode=console --noui=true --env=test --label=noui",
+      "nativeDebugging": true
+    }
+  }
+}

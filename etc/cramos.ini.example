@@ -1,0 +1,115 @@
+# Cramos configuration sample
+# Copy this file to `etc/cramos.ini` (or `etc/default.config`, or pass `--config=/path/to/cramos.ini`).
+# Real config files in `etc/` are ignored by `.gitignore`.
+#
+# Precedence order (highest wins):
+#   1. CLI options (e.g. `--db=...`, `--env=...`, `--config=...`, `--folder=...`)
+#   2. Environment variables (`CRAMOS_<ENV>_<KEY>` then `CRAMOS_<KEY>`)
+#   3. Environment INI section (`[TEST]`, `[LAB]`, or `[PROD]`)
+#   4. `[default]` INI section (fallback)
+
+[default]
+; PostgreSQL settings (prefer setting `dbpass` via CRAMOS_DB_PASS / PGPASSWORD)
+dbhost = 127.0.0.1
+dbport = 5432
+dbname = cramos
+dbuser = cramos
+dbpass = CHANGE_ME
+; Optional full connection string override:
+; dbconnectionstring =
+
+; Redis settings
+redishost = 127.0.0.1
+redisport = 6379
+redisdb = 0
+; redispass = CHANGE_ME
+
+; Data providers
+tardisendpoint = https://api.tardis.dev
+tardisdevapikey = CHANGE_ME
+sanenabled = false
+sanapikey = CHANGE_ME
+sanclient = Cramos
+socialenabled = false
+
+; Email / SMTP alerts
+mail = alerts@example.com
+smtphost = smtp.example.com
+smtpport = 587
+smtpuser = smtp-user@example.com
+smtppass = CHANGE_ME
+
+; Runtime tuning
+commitinterval = 5000
+maxleverage = 3
+freebudgetsafetymargin = 1.5
+maxbudgetshareperrunner = 0.5
+maxlatency = 1
+
+; Sync / SSH deployment defaults (used by Syncher)
+synchost = localhost
+syncuser = cramos
+syncremotepath = /home/cramos
+synclocalpath = /home/cramos
+sshstricthostkeychecking = accept-new
+
+; Default exchange credentials
+; Format: <EXCHANGE_PREFIX><endpoint|account|key|secret>
+; Supported prefixes: BBF (Bybit Futures), BBS (Bybit Spot), BIF (Binance Futures), BIS (Binance Spot), FTX
+BBFendpoint = testnet
+BBFaccount = default
+BBFkey = CHANGE_ME
+BBFsecret = CHANGE_ME
+
+BBSendpoint = testnet
+BBSaccount = default
+BBSkey = CHANGE_ME
+BBSsecret = CHANGE_ME
+
+BIFendpoint = testnet
+BIFaccount = default
+BIFkey = CHANGE_ME
+BIFsecret = CHANGE_ME
+
+BISendpoint = testnet
+BISaccount = default
+BISkey = CHANGE_ME
+BISsecret = CHANGE_ME
+
+[TEST]
+dbhost = 127.0.0.1
+dbport = 5432
+dbname = cramos_test
+dbuser = cramos
+dbpass = CHANGE_ME
+redisdb = 0
+synchost = localhost
+
+[LAB]
+dbhost = 127.0.0.1
+dbport = 5432
+dbname = cramos_lab
+dbuser = cramos
+dbpass = CHANGE_ME
+redisdb = 1
+synchost = lab.example.internal
+
+[PROD]
+dbhost = prod-db.example.internal
+dbport = 5432
+dbname = cramos_prod
+dbuser = cramos
+dbpass = CHANGE_ME
+redisdb = 2
+synchost = prod.example.internal
+BBFendpoint = mainnet
+BBFaccount = MainBot
+BBFkey = CHANGE_ME
+BBFsecret = CHANGE_ME
+
+; Optional per-account override section (matched when `cramos.setAccount("TestStrategy")` is called)
+[TestStrategy]
+BBFendpoint = testnet
+BBFaccount = TestStrategy
+BBFkey = CHANGE_ME
+BBFsecret = CHANGE_ME
